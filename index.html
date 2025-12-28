@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>قناة الرؤيا - AlRawya TV</title>
+    <meta charset="utf-8">
+    <style>
+        body {
+            direction: rtl;
+            text-align: center;
+            background: #000;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+        video {
+            width: 90%;
+            max-width: 800px;
+            margin: 20px auto;
+            display: block;
+            border: 3px solid #2c3e50;
+            border-radius: 10px;
+        }
+        .logo {
+            font-size: 2em;
+            color: #3498db;
+            margin: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="logo">📺 قناة الرؤيا - AlRawya TV</div>
+    <video id="video" controls autoplay></video>
+    
+    <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+    <script>
+        var video = document.getElementById('video');
+        var videoSrc = 'playlist.m3u8';
+        
+        if (Hls.isSupported()) {
+            var hls = new Hls();
+            hls.loadSource(videoSrc);
+            hls.attachMedia(video);
+            hls.on(Hls.Events.MANIFEST_PARSED, function() {
+                video.play();
+            });
+        } else if (video.canPlayType('application/vnd.apple.mpegurl')) {
+            video.src = videoSrc;
+            video.addEventListener('loadedmetadata', function() {
+                video.play();
+            });
+        }
+    </script>
+</body>
+</html>
